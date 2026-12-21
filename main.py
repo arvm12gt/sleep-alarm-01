@@ -29,6 +29,8 @@ def validate(line):
         raise ValueError(f"line is {len(line)} characters, gate is 1-140")
     if "\n" in line or not line.strip():
         raise ValueError("line must be one non-blank line")
+    if len(line.split()) > 25:
+        raise ValueError("line must stay a half-asleep mutter: 25 words max")
     line.encode("utf-8")
     return line
 
